@@ -19,7 +19,7 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
     - Model expressions are in CSV files and contain Python expressions, mainly pandas/numpy expression that operate on the input data tables and skims. This helps to avoid modifying Python code when making changes to the model calculations. 
   - [Code Documentation](https://udst.github.io/activitysim/development.html)
     - Python code according to [pep8](http://legacy.python.org/dev/peps/pep-0008/) style guide
-    - Written in [reStructuredText]((http://docutils.sourceforge.net/rst.html) markup, built with [Sphinx](http://www.sphinx-doc.org/en/stable/) and docstrings written in [numpydoc](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
+    - Written in [reStructuredText](http://docutils.sourceforge.net/rst.html) markup, built with [Sphinx](http://www.sphinx-doc.org/en/stable/) and docstrings written in [numpydoc](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
   - [Testing](https://udst.github.io/activitysim/development.html)
     - A protected master branch that can only be written to after tests have passed
     - [pytest](https://udst.github.io/activitysim/development.html) for tests

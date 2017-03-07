@@ -1,6 +1,9 @@
-[[Home]]
+#[[PopulationSim|home]]
 
-Design
+###Design
   - [[Model Design]]
   - [[Software Design]]
+
+###User's Guide
+  - [[Users Guide]]
 

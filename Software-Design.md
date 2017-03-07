@@ -10,9 +10,9 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
     - CSVs are read-in as pandas tables and stored in an intermediate HDF5 binary data container that is used for data I/O throughout the model run
     - Key outputs are written to CSV files
   - Key Data Structures
-    - pandas.DataFrame - A data table with rows and columns, similar to an R data frame, Excel worksheet, or database table
-    - pandas.Series - a vector of data, a column in a DataFrame table or a 1D array
-    - numpy.array - an N-dimensional array of items of the same type, such as a matrix
+    - [pandas.DataFrame](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.html) - A data table with rows and columns, similar to an R data frame, Excel worksheet, or database table
+    - [pandas.Series](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.Series.html) - a vector of data, a column in a DataFrame table or a 1D array
+    - [numpy.array](https://docs.scipy.org/doc/numpy/reference/generated/numpy.array.html) - an N-dimensional array of items of the same type, such as a matrix
   - Model Orchestrator
     - [ORCA](https://github.com/UDST/orca) is used for running the overall model system and for defining dynamic data tables, columns, and injectables (functions). Model steps are executed as steps registered with ORCA.
   - Expressions

@@ -1,4 +1,6 @@
 [[Home]]
 
-[[Software Design]]
+Design
+  - [[Model Design]]
+  - [[Software Design]]
 

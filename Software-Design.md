@@ -1,4 +1,26 @@
-## PopulationSim
-
-
-
+## Overview
+PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/activitysim) framework.  As summarized [here](https://udst.github.io/activitysim/#software-design), being implemented in the ActivitySim framework means:
+  - Design
+    - implemented in Python, and makes heavy use of the vectorized backend C/C++ libraries in [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org).
+    - vectorization instead of for loops
+    - the software is a series of vectorized table operations 
+    - the runner sets up and provides expressions to operate on the data tables
+  - Data Handling
+    - Inputs are in CSV format, with the exception of settings
+    - CSVs are read-in as pandas tables and stored in an intermediate HDF5 binary data container that is used for data I/O throughout the model run
+    - Key outputs are written to CSV files
+  - Key Data Structures
+    - pandas.DataFrame - A data table with rows and columns, similar to an R data frame, Excel worksheet, or database table
+    - pandas.Series - a vector of data, a column in a DataFrame table or a 1D array
+    - numpy.array - an N-dimensional array of items of the same type, such as a matrix
+  - Model Orchestrator
+    - [ORCA](https://github.com/UDST/orca) is used for running the overall model system and for defining dynamic data tables, columns, and injectables (functions). Model steps are executed as steps registered with ORCA.
+  - Expressions
+    - Model expressions are in CSV files and contain Python expressions, mainly pandas/numpy expression that operate on the input data tables and skims. This helps to avoid modifying Python code when making changes to the model calculations. 
+  - [Code Documentation](https://udst.github.io/activitysim/development.html)
+    - Python code according to [pep8](http://legacy.python.org/dev/peps/pep-0008/) style guide
+    - Written in [reStructuredText]((http://docutils.sourceforge.net/rst.html) markup, built with [Sphinx](http://www.sphinx-doc.org/en/stable/) and docstrings written in [numpydoc](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
+  - [Testing](https://udst.github.io/activitysim/development.html)
+    - A protected master branch that can only be written to after tests have passed
+    - [pytest](https://udst.github.io/activitysim/development.html) for tests
+    - [TravisCI](https://travis-ci.org) for building and testing with each commit

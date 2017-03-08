@@ -49,6 +49,6 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
     - low controls
     - geographic crosswalk
     - others as needed
-  - outputs folder - key outputs:
+  - outputs folder - key outputs
     - households.csv - expanded households
     - persons.csv - expanded persons

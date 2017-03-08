@@ -24,3 +24,31 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
     - A protected master branch that can only be written to after tests have passed
     - [pytest](https://udst.github.io/activitysim/development.html) for tests
     - [TravisCI](https://travis-ci.org) for building and testing with each commit
+
+## Model Steps (i.e. processors)
+  - The steps in run_populationsim.py are likely to be:
+    - orca.run(['input_pre_processor']) - read raw inputs, process with pandas expressions (such as calcualted PUMS fields), and put in datastore
+    - orca.run(['setup_data']) - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
+    - orca.run(['initial_seed_balancing']) - meta level balancing, meta control factoring, and creation of final balancing controls
+    - orca.run(['final_seed_balancing']) - final balancing for each meta zone with aggregated low and mid-level controls and distributed meta-level controls
+    - orca.run(['mid_and_low_level_allocation']) - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone
+    - orca.run(['expand_population']) - expanded household and person records with final weights to one household and one person record per weight with unique IDs
+    - orca.run(['write_results']) - write the household and person files to CSV files
+
+## Folder / File Setup
+  - run_populationsim.py - runs populationSim
+  - configs folder - configuration settings
+    - settings.yaml - overall settings, such as which table is the PUMS households, which table fields are primary and foreign keys, etc.
+    - input_pre_processor.csv - expressions for input pre processor for various input tables - meta, mid, low
+    - controls.csv - expressions for meta, mid, low control variables 
+  - data folder - scenario inputs
+    - PUMS households
+    - PUMS persons
+    - meta controls
+    - mid controls
+    - low controls
+    - geographic crosswalk
+    - others as needed
+  - outputs folder - key outputs:
+    - households.csv - expanded households
+    - persons.csv - expanded persons

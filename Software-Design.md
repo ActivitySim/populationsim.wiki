@@ -2,12 +2,12 @@
 PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/activitysim) framework.  As summarized [here](https://udst.github.io/activitysim/#software-design), being implemented in the ActivitySim framework means:
   - Design
     - implemented in Python, and makes heavy use of the vectorized backend C/C++ libraries in [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org).
-    - vectorization instead of for loops
+    - vectorization instead of for loops when possible
     - the software is a series of vectorized table operations 
-    - the runner sets up and provides expressions to operate on the data tables
+    - the model runner sets up models and solves Python expression files that operate on data tables
   - Data Handling
     - Inputs are in CSV format, with the exception of settings
-    - CSVs are read-in as pandas tables and stored in an intermediate HDF5 binary data container that is used for data I/O throughout the model run
+    - CSVs are read-in as pandas tables and stored in an intermediate HDF5 binary file that is used for data I/O throughout the model run
     - Key outputs are written to CSV files
   - Key Data Structures
     - [pandas.DataFrame](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.html) - A data table with rows and columns, similar to an R data frame, Excel worksheet, or database table
@@ -16,7 +16,7 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
   - Model Orchestrator
     - [ORCA](https://github.com/UDST/orca) is used for running the overall model system and for defining dynamic data tables, columns, and injectables (functions). Model steps are executed as steps registered with ORCA.
   - Expressions
-    - Model expressions are in CSV files and contain Python expressions, mainly pandas/numpy expression that operate on the input data tables and skims. This helps to avoid modifying Python code when making changes to the model calculations. 
+    - Model expressions are in CSV files and contain Python expressions, mainly pandas/numpy expression that operate on the input data tables. This helps to avoid modifying Python code when making changes to the model calculations. 
   - [Code Documentation](https://udst.github.io/activitysim/development.html)
     - Python code according to [pep8](http://legacy.python.org/dev/peps/pep-0008/) style guide
     - Written in [reStructuredText](http://docutils.sourceforge.net/rst.html) markup, built with [Sphinx](http://www.sphinx-doc.org/en/stable/) and docstrings written in [numpydoc](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
@@ -26,11 +26,11 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
     - [TravisCI](https://travis-ci.org) for building and testing with each commit
 
 ## Model Steps (i.e. processors)
-  - The steps in run_populationsim.py are likely to be:
-    - orca.run(['input_pre_processor']) - read raw inputs, process with pandas expressions (such as calcualted PUMS fields), and put in datastore
-    - orca.run(['setup_data']) - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
-    - orca.run(['initial_seed_balancing']) - meta level balancing, meta control factoring, and creation of final balancing controls
-    - orca.run(['final_seed_balancing']) - final balancing for each meta zone with aggregated low and mid-level controls and distributed meta-level controls
+  - The steps in `run_populationsim.py` are likely to be:
+    - orca.run(['input_pre_processor']) - read raw inputs, processes with pandas expressions, and put in datastore.
+    - orca.run(['setup_data_structures']) - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
+    - orca.run(['initial_seed_balancing']) - seed balancing, meta level balancing, control factoring, and final balancing
+    - orca.run(['final_seed_balancing']) - final balancing for each seed zone with aggregated low and mid-level controls and distributed meta-level controls
     - orca.run(['mid_and_low_level_allocation']) - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone
     - orca.run(['expand_population']) - expanded household and person records with final weights to one household and one person record per weight with unique IDs
     - orca.run(['write_results']) - write the household and person files to CSV files
@@ -42,11 +42,11 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
     - input_pre_processor.csv - expressions for input pre processor for various input tables - meta, mid, low
     - controls.csv - expressions for meta, mid, low control variables 
   - data folder - scenario inputs
-    - PUMS households
-    - PUMS persons
-    - meta controls
-    - mid controls
-    - low controls
+    - PUMS households records table
+    - PUMS persons records table
+    - meta level data table (i.e. controls and other data)
+    - mid level data table (i.e. controls and other data)
+    - low level data table (i.e. controls and other data)
     - geographic crosswalk
     - others as needed
   - outputs folder - key outputs

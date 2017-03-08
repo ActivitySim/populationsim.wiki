@@ -27,10 +27,10 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
 
 ## Model Steps (i.e. processors)
   - The steps in `run_populationsim.py` are likely to be:
-    - orca.run(['input_pre_processor']) - read raw inputs, processes with pandas expressions, and put in datastore.
+    - orca.run(['input_pre_processor']) - read raw inputs, processes with pandas expressions, and creates tables in the datastore.
     - orca.run(['setup_data_structures']) - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
-    - orca.run(['initial_seed_balancing']) - seed balancing, meta level balancing, control factoring, and final balancing
-    - orca.run(['final_seed_balancing']) - final balancing for each seed zone with aggregated low and mid-level controls and distributed meta-level controls
+    - orca.run(['initial_seed_balancing']) - seed (puma) balancing, meta level balancing, control factoring, and final balancing
+    - orca.run(['final_seed_balancing']) - final balancing for each seed (puma) zone with aggregated low and mid-level controls and distributed meta-level controls
     - orca.run(['mid_and_low_level_allocation']) - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone
     - orca.run(['expand_population']) - expanded household and person records with final weights to one household and one person record per weight with unique IDs
     - orca.run(['write_results']) - write the household and person files to CSV files

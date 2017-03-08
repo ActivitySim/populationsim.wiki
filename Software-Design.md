@@ -69,8 +69,8 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
       - expanded_persons :
         - filename : persons.csv
         - fields : sporder, agep, relp, employed
-    - input_pre_processor.csv ([see below](#Inputs Pre-processor )) - expressions for input pre-processor for the six input tables
-    - controls.csv ([see below](#Control Variables))  - expressions for meta, mid, and low level control variables
+    - input_pre_processor.csv ([see below](#Inputs-Pre-processor )) - expressions for input pre-processor for the six input tables
+    - controls.csv ([see below](#Control-Variables))  - expressions for meta, mid, and low level control variables
   - data folder - scenario inputs
     - PUMS households records table
     - PUMS persons records table

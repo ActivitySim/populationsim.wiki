@@ -101,11 +101,11 @@ The inputs pre-processor reads each input table, runs pandas expressions against
 ## Control Variables (controls.csv)
 The control variables input file specifies the controls.  The file takes the following form and uses Python expressions for specifying control constraints.
 
-|  Description   | Total Households Control | Control Type | Geography Type | Seed Table       | Importance | 
-| -------------- | -------                | ----------- | --------------| ----------      |  --------- | 
-| Number of HHs  | True                   | Boolean     |  low          | seed_households | 10000000   |
+|  Description   | Total Households Control | Control Type | Geography Type | Seed Table  | Importance | Seed Field | Control Field | Expression |
+| -------------- | -------                | ----------- | --------------| ----------      |  --------- | ---------  | ----------------- | ---------- |
+| Number of HHs  | True                   | Boolean     |  low          | seed_households | 10000000   |  WGTP      | HHBASE        | HHBASE > 0 and HHBASE < 9999999
 
 Where:
   - the Control Type can be `Boolean` or `Count`
-  - the Geography Type can be 'meta`, `mid`, and `low`
+  - the Geography Type can be `meta`, `mid`, and `low`
   - 

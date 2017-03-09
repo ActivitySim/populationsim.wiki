@@ -113,4 +113,4 @@ The control variables input file specifies the controls.  The file takes the fol
 
 Where:
   - Geography can be `meta`, `mid`, and `low`
-  - Seed Table can be `households` or `persons` and when `persons`, it does a COUNT, GROUPBY to household
+  - Seed Table can be `households` or `persons` and when `persons`, it does aggregates to household using `COUNT`

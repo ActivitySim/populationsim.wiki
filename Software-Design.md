@@ -99,7 +99,7 @@ The inputs pre-processor reads each input table, runs pandas expressions against
 | HH is a family | famTag  | pd.notnull( NPF ) * 1 |
 
 ## Control Variables (controls.csv)
-The control variables input file specifies the various multi-level controls.  The file takes the following form and uses Python expressions for specifying control constraints.
+The control variables input file specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
 
 | Description | Total HH Control | Geography | Seed Table | Importance | Control Field | Expression |
 | ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |

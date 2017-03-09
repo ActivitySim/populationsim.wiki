@@ -2,10 +2,9 @@
 PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/activitysim) framework.  As summarized [here](https://udst.github.io/activitysim/#software-design), being implemented in the ActivitySim framework means:
 
   - Design
-    - implemented in Python, and makes heavy use of the vectorized backend C/C++ libraries in [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org).
-    - vectorization instead of for loops when possible
-    - the software is a series of vectorized table operations 
-    - the model runner sets up models and solves Python expression files that operate on data tables
+    - Implemented in Python, and makes heavy use of the vectorized backend C/C++ libraries in [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org).
+    - Vectorization instead of for loops when possible
+    - Runs sub-models that solve Python expression files that operate on data tables
   - Data Handling
     - Inputs are in CSV format, with the exception of settings
     - CSVs are read-in as pandas tables and stored in an intermediate HDF5 binary file that is used for data I/O throughout the model run

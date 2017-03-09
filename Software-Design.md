@@ -91,15 +91,15 @@ expanded_persons :
     - persons.csv - expanded persons
     - populationsim.hdf5 - HDF5 datastore
 
-## Inputs Pre-processor (*_expressions.csv)
-The inputs pre-processor reads each input table, runs pandas expressions against the table to create additional required table fields, and save the tables to the datastore.  The inputs pre-processor exposes all five input tables to the expressions calculator so tables can be joined (such as households to persons for example).  It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below which operates on the `NPF` field:
+## Inputs Pre-processor
+The inputs pre-processor reads each input table, runs pandas expressions (*_expressions.csv) against the table to create additional required table fields, and save the tables to the datastore.  The inputs pre-processor exposes all five input tables to the expressions calculator so tables can be joined (such as households to persons for example).  It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below which operates on the `NPF` field:
 
 |  Description   |  Target |  Expression           |
 | -------------- | ------- | -----------           |
 | HH is a family | famTag  | pd.notnull( NPF ) * 1 |
 
-## Control Variables (controls.csv)
-The control variables input file specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
+## Control Variables
+The control variables input file (controls.csv) specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
 
 | Description | Total HH Control | Geography | Seed Table | Importance | Control Field | Expression |
 | ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |

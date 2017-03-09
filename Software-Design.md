@@ -99,8 +99,13 @@ The inputs pre-processor reads each input table, runs pandas expressions against
 | HH is a family | famTag  | pd.notnull( NPF ) * 1 |
 
 ## Control Variables (controls.csv)
-The control variables input file
+The control variables input file specifies the controls.  The file takes the following form and uses Python expressions for specifying control constraints.
 
-|  Description   |  Target |  Expression |
-| -------------- | ------- | ----------- |
-| X              | X       | X           |
+|  Description   | Total Households Control | Control Type | Geography Type | Seed Table       | Importance | 
+| -------------- | -------                | ----------- | --------------| ----------      |  --------- | 
+| Number of HHs  | True                   | Boolean     |  low          | seed_households | 10000000   |
+
+Where:
+  - the Control Type can be `Boolean` or `Count`
+  - the Geography Type can be 'meta`, `mid`, and `low`
+  - 

@@ -69,7 +69,12 @@ The model steps are likely to be:
       - expanded_persons :
         - filename : persons.csv
         - fields : sporder, agep, relp, employed
-    - input_pre_processor.csv ([see below](#inputs-pre-processor)) - expressions for input pre-processor for the six input tables
+    - input_pre_processor ([see below](#inputs-pre-processor)) - expressions for input table pre-processor: 
+      - seed_households : seed_households_expressions.csv 
+      - seed_persons : seed_persons_expressions.csv 
+      - meta_control_data : meta_control_data_expressions.csv 
+      - mid_control_data : mid_control_data_expressions.csv 
+      - low_control_data : low_control_data_expressions.csv 
     - controls.csv ([see below](#control-variables))  - expressions for meta, mid, and low level control variables
   - data folder - scenario inputs
     - PUMS households records table
@@ -83,11 +88,15 @@ The model steps are likely to be:
     - persons.csv - expanded persons
 
 ## Inputs Pre-processor 
-The inputs pre-processor step 
+The inputs pre-processor reads each input table, runs the relevant pandas expressions against the table to create additional table fields, and save the tables to the datastore.  The inputs pre-processor needs to expose the five input tables to the expressions so tables can be joined (such as households to persons for example).  It reads the geographic crosswalk file as well in order to join meta, mid, and low level zone tables if needed.  The format of the expressions follows ActivitySim, as shown in the example `seed_households` expressions file below:
 
-input_pre_processor.csv
+|  Description   |  Target |  Expression           |
+| -------------- | ------- | -----------           |
+| Is family      | famTag  | pandas.notnull(NPF)*1 |
 
 ## Control Variables
 The control variables input file
 
-controls.csv
+|  Description   |  Target |  Expression |
+| -------------- | ------- | ----------- |
+| X              | X       | X           |

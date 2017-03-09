@@ -33,7 +33,7 @@ The model steps are likely to be:
   - `orca.run(['setup_data_structures'])` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
   - `orca.run(['initial_seed_balancing'])` - seed (puma) balancing, meta level balancing, meta control factoring, and meta final balancing
   - `orca.run(['final_seed_balancing'])` - final balancing for each seed (puma) zone with aggregated low and mid-level controls and distributed meta-level controls
-  - `orca.run(['mid_and_low_level_allocation'])` - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone.  This is the current procedure, which will likely be revised.  
+  - `orca.run(['mid_and_low_level_allocation'])` - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone.  This is the current procedure, which will likely be revised.
   - `orca.run(['expand_population'])` - expanded household and person records with final weights to one household and one person record per weight with unique IDs
   - `orca.run(['write_results'])` - write the household and person files to CSV files
 

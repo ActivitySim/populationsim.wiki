@@ -39,43 +39,46 @@ The model steps are likely to be:
   - run_populationsim.py - runs populationSim, which call the model steps above
   - configs folder - configuration settings
     - settings.yaml - overall settings, such as:
-      - seed_households:
-        - filename : pums_hhs.csv     
-        - id : hhnum
-        - seed_zone_id : puma
-        - weight : wgtp
-      - seed_persons: 
-        - filename : pums_pers.csv
-        - hh_id : SERIALNO
-      - geographic_crosswalk:
-        - filename : geocwalk.csv
-        - seed_id : puma
-        - meta_id : district
-        - mid_id : taz
-        - low_id : maz
-      - meta_control_data :
-        - filename : districts.csv
-        - id : district
-      - mid_control_data :
-        - filename : tazs.csv
-        - id : taz
-      - low_control_data :
-        - filename :  mazs.csv
-        - id : maz
-      - maxExpansionFactor : 15
-      - expanded_households :
-        - filename : households.csv
-        - fields : serialno, np, nwrkrs_esr, hincp
-      - expanded_persons :
-        - filename : persons.csv
-        - fields : sporder, agep, relp, employed
-    - input_pre_processor ([see below](#inputs-pre-processor)) - expressions for input table pre-processor: 
-      - seed_households : seed_households_expressions.csv 
-      - seed_persons : seed_persons_expressions.csv 
-      - meta_control_data : meta_control_data_expressions.csv 
-      - mid_control_data : mid_control_data_expressions.csv 
-      - low_control_data : low_control_data_expressions.csv 
-    - controls.csv ([see below](#control-variables))  - expressions for meta, mid, and low level control variables
+
+```
+seed_households:
+  filename : pums_hhs.csv     
+  id : hhnum
+  seed_zone_id : puma
+  weight : wgtp
+seed_persons: 
+  filename : pums_pers.csv
+  hh_id : SERIALNO
+geographic_crosswalk:
+  filename : geocwalk.csv
+  seed_id : puma
+  meta_id : district
+  mid_id : taz
+  low_id : maz
+meta_control_data :
+  filename : districts.csv
+  id : district
+mid_control_data :
+  filename : tazs.csv
+  id : taz
+low_control_data :
+  filename :  mazs.csv
+  id : maz
+maxExpansionFactor : 15
+expanded_households :
+  filename : households.csv
+  output_fields : serialno, np, nwrkrs_esr, hincp
+expanded_persons :
+  filename : persons.csv
+  output_fields : sporder, agep, relp, employed
+input_pre_processor: 
+  seed_households : seed_households_expressions.csv 
+  seed_persons : seed_persons_expressions.csv 
+  meta_control_data : meta_control_data_expressions.csv 
+  mid_control_data : mid_control_data_expressions.csv 
+  low_control_data : low_control_data_expressions.csv 
+controls : controls.csv
+```
   - data folder - scenario inputs
     - PUMS households records table
     - PUMS persons records table
@@ -87,14 +90,14 @@ The model steps are likely to be:
     - households.csv - expanded households
     - persons.csv - expanded persons
 
-## Inputs Pre-processor 
+## Inputs Pre-processor (*_expressions.csv)
 The inputs pre-processor reads each input table, runs pandas expressions against the table to create additional required table fields, and save the tables to the datastore.  The inputs pre-processor exposes all five input tables to the expressions calculator so tables can be joined (such as households to persons for example).  It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below:
 
 |  Description   |  Target |  Expression           |
 | -------------- | ------- | -----------           |
 | HH is a family | famTag  | pd.notnull( NPF ) * 1 |
 
-## Control Variables
+## Control Variables (controls.csv)
 The control variables input file
 
 |  Description   |  Target |  Expression |

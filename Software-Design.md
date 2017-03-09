@@ -1,5 +1,6 @@
 ## Overview
 PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/activitysim) framework.  As summarized [here](https://udst.github.io/activitysim/#software-design), being implemented in the ActivitySim framework means:
+
   - Design
     - implemented in Python, and makes heavy use of the vectorized backend C/C++ libraries in [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org).
     - vectorization instead of for loops when possible
@@ -27,6 +28,7 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
 
 ## Model Steps (i.e. processors)
 The model steps are likely to be:
+
   - `orca.run(['input_pre_processor'])` - read input tables, processes with pandas expressions, and creates tables in the datastore.
   - `orca.run(['setup_data_structures'])` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
   - `orca.run(['initial_seed_balancing'])` - seed (puma) balancing, meta level balancing, meta control factoring, and meta final balancing

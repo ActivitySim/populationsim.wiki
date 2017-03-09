@@ -101,7 +101,7 @@ The inputs pre-processor reads each input table, runs pandas expressions against
 ## Control Variables (controls.csv)
 The control variables input file specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
 
-| Description | Total HH Control | Geography | Type | Importance | Control Field | Expression |
+| Description | Total HH Control | Geography | Seed Table | Importance | Control Field | Expression |
 | ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |
 | Num HHs  | True          |  low          | households | 10000 | HHBASE  | (WGTP > 0) & (WGTP < np.inf) |
 | Num HHs by persons per HH | False |   low          | households | 5000 | HHSIZE1 | NP==1 |
@@ -113,4 +113,4 @@ The control variables input file specifies the controls used for expanding the p
 
 Where:
   - Geography can be `meta`, `mid`, and `low`
-  - Type can be `households` or `persons` and when `persons`, it does aggregates to household using `COUNT`
+  - Seed Table can be `households` or `persons` and if `persons`, then it aggregates to household using the `COUNT`

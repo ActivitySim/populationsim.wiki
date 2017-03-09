@@ -64,13 +64,6 @@ mid_control_data :
 low_control_data :
   filename :  mazs.csv
   id : maz
-maxExpansionFactor : 15
-expanded_households :
-  filename : households.csv
-  output_fields : serialno, np, nwrkrs_esr, hincp
-expanded_persons :
-  filename : persons.csv
-  output_fields : sporder, agep, relp, employed
 input_pre_processor: 
   seed_households : seed_households_expressions.csv 
   seed_persons : seed_persons_expressions.csv 
@@ -78,6 +71,13 @@ input_pre_processor:
   mid_control_data : mid_control_data_expressions.csv 
   low_control_data : low_control_data_expressions.csv 
 controls : controls.csv
+maxExpansionFactor : 15
+expanded_households :
+  filename : households.csv
+  output_fields : serialno, np, nwrkrs_esr, hincp
+expanded_persons :
+  filename : persons.csv
+  output_fields : sporder, agep, relp, employed
 ```
   - data folder - scenario inputs
     - PUMS households records table

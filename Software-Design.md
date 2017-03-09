@@ -101,7 +101,7 @@ The inputs pre-processor reads each input table, runs pandas expressions against
 ## Control Variables (controls.csv)
 The control variables input file specifies the controls.  The file takes the following form and uses Python expressions for specifying control constraints.
 
-| Description | Total HH Control | Geography Type | Seed Table  | Importance | Control Field | Expression |
+| Description | Total HH Control | Geography | Seed Table | Importance | Control Field | Expression |
 | ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |
 | Num HHs  | True          |  low          | households | 10000 | HHBASE  | (WGTP > 0) & (WGTP < np.inf) |
 | Num HHs by persons per HH | False |   low          | households | 5000 | HHSIZE1 | NP==1 |
@@ -112,5 +112,5 @@ The control variables input file specifies the controls.  The file takes the fol
 | Num persons by occupation category | False |  meta | households | 100 | OCCP1 | occp==1 |
 
 Where:
-  - Geography Type can be `meta`, `mid`, and `low`
+  - Geography can be `meta`, `mid`, and `low`
   - Seed Table can be `households` or `persons` and when `persons`, it does a COUNT, GROUPBY to household

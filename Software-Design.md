@@ -88,7 +88,7 @@ The model steps are likely to be:
     - persons.csv - expanded persons
 
 ## Inputs Pre-processor 
-The inputs pre-processor reads each input table, runs the relevant pandas expressions against the table to create additional table fields, and save the tables to the datastore.  The inputs pre-processor exposes all five input tables to the expressions calculator so tables can be joined (such as households to persons for example).  It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below:
+The inputs pre-processor reads each input table, runs pandas expressions against the table to create additional required table fields, and save the tables to the datastore.  The inputs pre-processor exposes all five input tables to the expressions calculator so tables can be joined (such as households to persons for example).  It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below:
 
 |  Description   |  Target |  Expression           |
 | -------------- | ------- | -----------           |

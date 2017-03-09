@@ -103,7 +103,7 @@ The control variables input file specifies the controls.  The file takes the fol
 
 | Description | Total HH Control | Control Type | Geography Type | Seed Table  | Importance | Control Field | Expression |
 | ---------- | -------           | ----------- | --------------| ----------    |  --------- | ------------- | ---------- |
-| Number of HHs  | True          | Boolean     |  low          | households | 10000000 | HHBASE        | (WGTP > 0) & (WGTP < np.inf) |
+| Num HHs  | True          | Boolean     |  low          | households | 10000 | HHBASE        | (WGTP > 0) & (WGTP < np.inf) |
 
 Where:
   - Control Type can be `Boolean` or `Count`

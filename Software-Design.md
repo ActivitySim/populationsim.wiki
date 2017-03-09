@@ -112,5 +112,6 @@ The control variables input file (controls.csv) specifies the controls used for 
 | Num persons by occupation category | False |  meta | households | 100 | OCCP1 | occp==1 |
 
 Where:
+
   - Geography can be `meta`, `mid`, and `low`
   - Seed Table can be `households` or `persons` and if `persons`, then it aggregates to household using the `COUNT`

@@ -27,16 +27,16 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
 
 ## Model Steps (i.e. processors)
 The model steps are likely to be:
-  - orca.run(['input_pre_processor']) - read input tables, processes with pandas expressions, and creates tables in the datastore.
-  - orca.run(['setup_data_structures']) - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
-  - orca.run(['initial_seed_balancing']) - seed (puma) balancing, meta level balancing, meta control factoring, and meta final balancing
-  - orca.run(['final_seed_balancing']) - final balancing for each seed (puma) zone with aggregated low and mid-level controls and distributed meta-level controls
-  - orca.run(['mid_and_low_level_allocation']) - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone.  This is the current procedure, which will likely be revised.  
-  - orca.run(['expand_population']) - expanded household and person records with final weights to one household and one person record per weight with unique IDs
-  - orca.run(['write_results']) - write the household and person files to CSV files
+  - `orca.run(['input_pre_processor'])` - read input tables, processes with pandas expressions, and creates tables in the datastore.
+  - `orca.run(['setup_data_structures'])` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
+  - `orca.run(['initial_seed_balancing'])` - seed (puma) balancing, meta level balancing, meta control factoring, and meta final balancing
+  - `orca.run(['final_seed_balancing'])` - final balancing for each seed (puma) zone with aggregated low and mid-level controls and distributed meta-level controls
+  - `orca.run(['mid_and_low_level_allocation'])` - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone.  This is the current procedure, which will likely be revised.  
+  - `orca.run(['expand_population'])` - expanded household and person records with final weights to one household and one person record per weight with unique IDs
+  - `orca.run(['write_results'])` - write the household and person files to CSV files
 
 ## Folder / File Setup
-  - run_populationsim.py - runs populationSim, which call the model steps above
+  - run_populationsim.py - runs populationSim, which runs the model steps described above
   - configs folder - configuration settings
     - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An example settings file is below.
 
@@ -80,8 +80,8 @@ expanded_persons :
   output_fields : sporder, agep, relp, employed
 ```
   - data folder - scenario inputs
-    - PUMS households records table
-    - PUMS persons records table
+    - seed households records table
+    - seed persons records table
     - meta zones data table (i.e. controls and other data)
     - mid level zones data table (i.e. controls and other data)
     - low level zones data table (i.e. controls and other data)
@@ -99,7 +99,7 @@ The inputs pre-processor reads each input table, runs pandas expressions against
 | HH is a family | famTag  | pd.notnull( NPF ) * 1 |
 
 ## Control Variables (controls.csv)
-The control variables input file specifies the controls.  The file takes the following form and uses Python expressions for specifying control constraints.
+The control variables input file specifies the various multi-level controls.  The file takes the following form and uses Python expressions for specifying control constraints.
 
 | Description | Total HH Control | Geography | Seed Table | Importance | Control Field | Expression |
 | ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |

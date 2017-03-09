@@ -101,17 +101,16 @@ The inputs pre-processor reads each input table, runs pandas expressions against
 ## Control Variables (controls.csv)
 The control variables input file specifies the controls.  The file takes the following form and uses Python expressions for specifying control constraints.
 
-| Description | Total HH Control | Control Type | Geography Type | Seed Table  | Importance | Control Field | Expression |
-| ---------- | -------           | ----------- | --------------| ----------    |  --------- | ------------- | ---------- |
-| Num HHs  | True          | Boolean     |  low          | households | 10000 | HHBASE  | (WGTP > 0) & (WGTP < np.inf) |
-| Num HHs by persons per HH | False | Boolean     |  low          | households | 5000 | HHSIZE1 | NP==1 |
-| Num HHs by persons per HH | False | Boolean     |  low          | households | 5000 | HHSIZE1 | NP==1 |
-| Num HHs by persons per HH | False | Boolean     |  low          | households | 5000 | HHSIZE1 | NP >= 4 |
-| Num students by housing type | False | Count |  low          | persons | 10000 | OSUfam | OSUTag==1 |
-| Num HH by household type | False | Boolean |  mid | households | 100 | SF| htype==1 |
-| Num persons by occupation category | False | Count |  meta | households | 100 | OCCP1 | occp==1 |
+| Description | Total HH Control | Geography Type | Seed Table  | Importance | Control Field | Expression |
+| ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |
+| Num HHs  | True          |  low          | households | 10000 | HHBASE  | (WGTP > 0) & (WGTP < np.inf) |
+| Num HHs by persons per HH | False |   low          | households | 5000 | HHSIZE1 | NP==1 |
+| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE1 | NP==1 |
+| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE1 | NP >= 4 |
+| Num students by housing type | False |  low          | persons | 10000 | OSUfam | OSUTag==1 |
+| Num HH by household type | False |  mid | households | 100 | SF| htype==1 |
+| Num persons by occupation category | False |  meta | households | 100 | OCCP1 | occp==1 |
 
 Where:
-  - Control Type can be `Boolean` or `Count`
   - Geography Type can be `meta`, `mid`, and `low`
-  - Seed Table can be `households` or `persons`
+  - Seed Table can be `households` or `persons` and when `persons`, it does a COUNT, GROUPBY to household

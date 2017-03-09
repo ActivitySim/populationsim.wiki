@@ -38,7 +38,7 @@ The model steps are likely to be:
 ## Folder / File Setup
   - run_populationsim.py - runs populationSim, which call the model steps above
   - configs folder - configuration settings
-    - settings.yaml - overall settings, such as:
+    - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An example settings file is below.
 
 ```
 seed_households:

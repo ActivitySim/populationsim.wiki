@@ -99,7 +99,7 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
 
 |  Description   |  Target |  Expression           |
 | -------------- | ------- | -----------           |
-| HH is a family | famTag  | pd.notnull( NPF ) * 1 |
+| HH is a family | FAMTAG  | pd.notnull( NPF ) * 1 |
 
 ## Control Variables
 The control variables input file (controls.csv) specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  

@@ -32,7 +32,8 @@ The model steps are likely to be:
 
   - `orca.run(['input_pre_processor'])` - read input tables, processes with pandas expressions, and creates tables in the datastore.
   - `orca.run(['setup_data_structures'])` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
-  - `orca.run(['initial_seed_balancing'])` - seed (puma) balancing, meta level balancing, meta control factoring, and meta final balancing
+  - `orca.run(['initial_seed_balancing'])` - seed (puma) balancing
+  - `orca.run(['meta_balancing'])` - meta level balancing, meta control factoring, and meta final balancing
   - `orca.run(['final_seed_balancing'])` - final balancing for each seed (puma) zone with aggregated low and mid-level controls and distributed meta-level controls
   - `orca.run(['mid_and_low_level_allocation'])` - iteratively loop through zones and list balance on each mid-level zone within a meta zone and then each low-level zone within a mid-level zone.  This is the current procedure, which will likely be revised.
   - `orca.run(['expand_population'])` - expand household and person records with final weights to one household and one person record per weight with unique IDs
@@ -95,7 +96,7 @@ expanded_persons :
     - populationsim.hdf5 - HDF5 datastore
 
 ## Inputs Pre-processor
-The inputs pre-processor reads each input table, runs pandas expressions (*_expressions.csv) against the table to create additional required table fields, and save the tables to the datastore.  The inputs pre-processor exposes all five input tables to the expressions calculator so tables can be joined (such as households to persons for example).  It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below which operates on the `NPF` field:
+The inputs pre-processor reads each input table, runs pandas expressions (*_expressions.csv) against the table to create additional required table fields, and save the tables to the datastore.  For example, it processes raw Census tables to create the required fields for population synthesis.  The inputs pre-processor exposes all five input tables to the expressions calculator so tables can be joined (such as households to persons for example). It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below which operates on the `NPF` field:
 
 |  Description   |  Target |  Expression           |
 | -------------- | ------- | -----------           |

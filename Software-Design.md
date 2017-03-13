@@ -25,6 +25,8 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
     - [pytest](https://udst.github.io/activitysim/development.html) for tests
     - [TravisCI](https://travis-ci.org) for building and testing with each commit
 
+The FHWA and Oregon Metro benefit cost analysis toolkit - [bca4abm](https://github.com/RSGInc/bca4abm) - is also implemented in the framework.
+
 ## Model Steps (i.e. processors)
 The model steps are likely to be:
 

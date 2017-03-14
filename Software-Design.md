@@ -45,6 +45,7 @@ The model steps are likely to be:
     - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An example settings file is below.
 
 ```
+store: calm_psim.h5
 seed_households:
   filename : pums_hhs.csv     
   id : hhnum
@@ -94,7 +95,7 @@ expanded_persons :
   - outputs folder - key outputs
     - households.csv - expanded households
     - persons.csv - expanded persons
-    - populationsim.hdf5 - HDF5 datastore
+    - psim.hdf5 - HDF5 datastore
 
 ## Inputs Pre-processor
 The inputs pre-processor reads each input table, runs pandas expressions (*_expressions.csv) against the table to create additional required table fields, and save the tables to the datastore.  For example, it processes raw Census tables to create the required fields for population synthesis.  The inputs pre-processor exposes all input tables to the expressions calculator so tables can be joined (such as households to persons for example). It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example `seed_households` expressions file below which operates on the `NPF` field:

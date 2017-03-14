@@ -118,5 +118,5 @@ The control variables input file (controls.csv) specifies the controls used for 
 
 Where:
 
-  - Geography can be `meta`, `mid`, and `low`
+  - Geography can be `meta` or a lower_level_geography (such as `mid`, and `low`)
   - Seed Table can be `households` or `persons` and if `persons`, then it aggregates to household using the `COUNT`

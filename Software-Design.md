@@ -111,8 +111,8 @@ The control variables input file (controls.csv) specifies the controls used for 
 | ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |
 | Num HHs  | True          |  low          | households | 10000 | HHBASE  | (WGTP > 0) & (WGTP < np.inf) |
 | Num HHs by persons per HH | False |   low          | households | 5000 | HHSIZE1 | NP == 1 |
-| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE1 | NP == 1 |
-| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE1 | NP >= 4 |
+| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE2 | NP == 2 |
+| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE3 | NP == 3 |
 | Num students by housing type | False |  low          | persons | 10000 | OSUFAM | OSUTAG == 1 |
 | Num HH by household type | False |  mid | households | 100 | SF| HTYPE == 1 |
 | Num persons by occupation category | False |  meta | households | 100 | OCCP1 | OCCP == 1 |

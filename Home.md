@@ -34,7 +34,7 @@ PopulationSim also requires an optimization library for integerizing results.  C
 ## Model Steps
 The model steps at this point are:
 
-  - `orca.run(['input_pre_processor'])` - read input tables, processes with pandas expressions, and creates tables in the datastore.
+  - `orca.run(['input_pre_processor'])` - read input tables, processes with pandas expressions, and creates tables in the datastore.  More information on the input_pre_processor is [here](#inputs-pre-processor).
   - `orca.run(['setup_data_structures'])` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
   - `orca.run(['initial_seed_balancing'])` - seed balancing
   - `orca.run(['meta_control_balancing'])` - meta level control balancing

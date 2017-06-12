@@ -189,6 +189,13 @@ Where:
   - control_field is the field in the control data input files that this control applies to
   - expression is a valid Python/Pandas expression that identifies seed households or persons that this control applies to
 
+## Inputs Pre-processor
+The inputs pre-processor reads each input table, runs pandas expressions (*_expressions.csv) against the table to create additional required table fields, and save the tables to the datastore.  For example, it processes raw Census tables to create the required fields for population synthesis.  The inputs pre-processor exposes all input tables to the expressions calculator so tables can be joined (such as households to persons for example). It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example below.  The `seed_households` expressions file below operates on the `seed_households` input file and processes the `NPF` field to create the `FAMTAG` field, which is then used by PopulationSim in later steps.
+
+|  Description   |  Target |  Expression           |
+| -------------- | ------- | -----------           |
+| HH is a family | FAMTAG  | pd.notnull( NPF ) * 1 |
+
 ## Set Up and Run
   - Setup / Installation
      - Clone the repository to your computer
@@ -208,13 +215,6 @@ Where:
   - Tracing results
     - Add `trace_geography` to the settings file and specify one zone at each desired level to output trace results
     - Run the program as usual
-
-## Inputs Pre-processor
-The inputs pre-processor reads each input table, runs pandas expressions (*_expressions.csv) against the table to create additional required table fields, and save the tables to the datastore.  For example, it processes raw Census tables to create the required fields for population synthesis.  The inputs pre-processor exposes all input tables to the expressions calculator so tables can be joined (such as households to persons for example). It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example below.  The `seed_households` expressions file below operates on the `seed_households` input file and processes the `NPF` field to create the `FAMTAG` field, which is then used by PopulationSim in later steps.
-
-|  Description   |  Target |  Expression           |
-| -------------- | ------- | -----------           |
-| HH is a family | FAMTAG  | pd.notnull( NPF ) * 1 |
 
 ## Outputs
   - Synthetic population

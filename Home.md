@@ -87,7 +87,7 @@ Where:
     - households.csv - expanded households
     - persons.csv - expanded persons
     - pipeline.hdf5 - HDF5 data pipeline / data store
-    - Summary / trace files
+    - summary / trace files
 
 ### Settings File
 ```

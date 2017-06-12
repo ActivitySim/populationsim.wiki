@@ -40,8 +40,8 @@ The model steps at this point are:
   - `orca.run(['meta_control_balancing'])` - meta level control balancing
   - `orca.run(['final_seed_balancing'])` - final balancing for each seed zone with aggregated low and mid-level controls and distributed meta-level controls
   - `orca.run(['integerize_final_seed_weights'])` - for each seed zone integerize the household weights
-  - `orca.run(['sub_balancing'])` - iteratively loop through seed zones, balance all mid level zones within the seed zone, and integerize the resulting household weights.
-  - `orca.run(['low_balancing'])` - iteratively loop through mid level zones, balance all low level zones within the mid level zone, and integerize the resulting household weights.
+  - `orca.run(['sub_balancing'])` - iteratively loop through seed zones, balance all mid level zones within the seed zone, and integerize the resulting household weights
+  - `orca.run(['low_balancing'])` - iteratively loop through mid level zones, balance all low level zones within the mid level zone, and integerize the resulting household weights
   - `orca.run(['expand_population'])` - expand household and person records with final weights to one household and one person record per weight with unique IDs
   - `orca.run(['summarize'])` - write summary files - balance and integerizer results by geography 
   - `orca.run(['write_results'])` - write the expanded household and person files to CSV files

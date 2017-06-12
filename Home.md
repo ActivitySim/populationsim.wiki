@@ -11,7 +11,7 @@ Oregon DOT currently uses multiple tools for population synthesis, including the
   - [Outputs](#outputs)
 
 ## Overview
-PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/activitysim) framework.  As summarized [here](https://udst.github.io/activitysim/#software-design), being implemented in the ActivitySim framework means:
+PopulationSim is implemented in the [ActivitySim](https://github.com/UDST/activitysim) framework.  As summarized [here](https://udst.github.io/activitysim/#software-design), being implemented in the ActivitySim framework means:
 
   - Overall Design
     - Implemented in Python, and makes heavy use of the vectorized backend C/C++ libraries in [pandas](http://pandas.pydata.org) and [numpy](http://www.numpy.org).

@@ -171,6 +171,7 @@ Where:
   - Run the existing CALM data example (prototype example)
     - Cd to the `example_calm` folder
     - Run `python run_populationsim.py`
+    - Takes approximately 12 minutes to run
   - Run the tested simple example (which is not currently working)
     - Cd to the `example_test` folder
     - Run `python run_populationsim.py`
@@ -178,6 +179,9 @@ Where:
     - Cd to the `example_new_calm` folder
     - Run `python convert_rsg_data.py`
     - Run `python run_populationsim.py`
+  - Tracing results
+    - Add `trace_geography` to the settings file and specify one zone at each desired level to trace calculations for
+    - Run the program as usual
 
 ## Inputs Pre-processor
 The inputs pre-processor reads each input table, runs pandas expressions (*_expressions.csv) against the table to create additional required table fields, and save the tables to the datastore.  For example, it processes raw Census tables to create the required fields for population synthesis.  The inputs pre-processor exposes all input tables to the expressions calculator so tables can be joined (such as households to persons for example). It reads the geographic crosswalk file in order to join meta, mid, and low level zone tables if needed.  The format of the expressions file follows ActivitySim, as shown in the example below.  The `seed_households` expressions file below operates on the `seed_households` input file and processes the `NPF` field to create the `FAMTAG` field, which is then used by PopulationSim in later steps.

@@ -6,8 +6,8 @@ Oregon DOT currently uses multiple tools for population synthesis, including the
   - [Overview](#overview)
   - [Model Steps](#model-steps)
   - [Folder & File Setup](#folder--file-setup)
-  - [Set Up and Run](#set-up-and-run)
   - [Inputs Pre Processor](#inputs-pre-processor)
+  - [Set Up and Run](#set-up-and-run)
   - [Outputs](#outputs)
 
 ## Overview

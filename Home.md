@@ -176,14 +176,14 @@ Where:
      - Clone the repository to your computer
      - Cd to the repository folder
      - Run `python setup.py develop` to install the package 
-  - Run the existing CALM data example (prototype example)
+  - Run the existing CALM data example (which is the prototype example)
     - Cd to the `example_calm` folder
     - Run `python run_populationsim.py`
     - Takes approximately 12 minutes to run
-  - Run the tested simple example (which is not currently working)
+  - Run the tested simple example (which is currently not working)
     - Cd to the `example_test` folder
     - Run `python run_populationsim.py`
-  - Run the new/revised CALM data example (which is not currently working)
+  - Run the new/revised CALM data example (which is currently not working)
     - Cd to the `example_new_calm` folder
     - Run `python convert_rsg_data.py`
     - Run `python run_populationsim.py`

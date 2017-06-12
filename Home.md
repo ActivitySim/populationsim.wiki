@@ -49,14 +49,13 @@ The model steps at this point are:
 ## Folder / File Setup
   - run_populationsim.py - runs PopulationSim, which runs the steps described above
   - configs folder - configuration settings
-    - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An [example file](#settings-file) settings file is below.
+    - settings.yaml - settings such as input table names, table key fields, expression files, etc.  The `geographies` setting specifies the geographies in order from largest to smallest - meta, seed, first lower, second lower, etc.  For example, `[REGION, PUMA, TRACT, TAZ]` means REGION is the meta geography, PUMA is the seed geography, TRACT is the first lower geography, and TAZ is the second lower geography.  An [example file](#settings-file) settings file is below.
     - controls.csv - control variables input file which specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An [example file](#controls-file) is below.
   - data folder - scenario input files
     - seed households records table
     - seed persons records table
     - meta zones data table (i.e. controls and other data)
-    - mid level zones data table (i.e. controls and other data)
-    - low level zones data table (i.e. controls and other data)
+    - lower level zone data tables (i.e. controls and other data)
     - geographic crosswalk
   - outputs folder - key outputs
     - households.csv - expanded households
@@ -66,43 +65,77 @@ The model steps at this point are:
 
 ### Settings File
 ```
-store: calm_psim.h5
-seed_households:
-  filename : pums_hhs.csv     
-  id : hhnum
-  seed_zone_id : puma
-  weight : wgtp
-seed_persons: 
-  filename : pums_pers.csv
-  hh_id : SERIALNO
-lower_level_geographies: mid,low
-geographic_crosswalk:
-  filename : geocwalk.csv
-  seed_id : puma
-  meta_id : district
-  mid_id : taz
-  low_id : maz
-meta_control_data :
-  filename : districts.csv
-  id : district
-mid_control_data :
-  filename : tazs.csv
-  id : taz
-low_control_data :
-  filename :  mazs.csv
-  id : maz
-input_pre_processor: 
-  seed_households : seed_households_expressions.csv 
-  seed_persons : seed_persons_expressions.csv 
-  meta_control_data : meta_control_data_expressions.csv 
-  mid_control_data : mid_control_data_expressions.csv 
-  low_control_data : low_control_data_expressions.csv 
-controls : controls.csv
-maxExpansionFactor : 15
-expanded_households :
+#setup 
+control_file_name: controls.csv
+household_weight_col: WGTP
+household_id_col: hh_id
+total_hh_control: num_hh
+max_expansion_factor: 30
+data_dir: data_calm
+trace_geography:
+  TAZ: 100
+  TRACT: 10200
+
+#geography setup
+geographies: [REGION, PUMA, TRACT, TAZ]
+seed_geography: PUMA
+crosswalk_data_table: geo_cross_walk
+geography_settings:
+  REGION:
+    control_data_table: meta_control_data
+    id_column: REGION
+  PUMA:
+    controls_table: seed_controls
+    id_column: PUMA
+  TRACT:
+    control_data_table: mid_control_data
+    id_column: TRACT
+  TAZ:
+    control_data_table: low_control_data
+    id_column: TAZ
+
+# input data tables
+input_pre_processor:
+  - households
+  - persons
+  - geo_cross_walk
+  - low_control_data
+  - mid_control_data
+  - meta_control_data
+
+households:
+  expression_filename: seed_households_expressions.csv
+  filename : seed_households.csv
+  index_col: hh_id
+  column_map:
+    hhnum: hh_id
+
+persons:
+  expression_filename: seed_persons_expressions.csv
+  filename : seed_persons.csv
+  column_map:
+    hhnum: hh_id
+    SPORDER: per_num
+
+geo_cross_walk:
+  filename : geo_cross_walk.csv
+  column_map:
+    TRACTCE: TRACT
+
+low_control_data:
+  filename : control_totals_maz.csv
+
+mid_control_data:
+  filename : control_totals_taz.csv
+
+meta_control_data:
+  filename : control_totals_meta.csv
+
+#output files
+expanded_households:
   filename : households.csv
   output_fields : serialno, np, nwrkrs_esr, hincp
-expanded_persons :
+expanded_persons:
   filename : persons.csv
   output_fields : sporder, agep, relp, employed
 ```
@@ -124,8 +157,8 @@ The control variables input file specifies the controls used for expanding the p
 Where:
 
   - target is the name of the control in PopulationSim
-  - geography is the geographic level of the control and it can be `meta` or a `lower_level_geography` (such as `mid` and `low`)
-  - seed_table is the seed table the control applies to and it can be `households` or `persons`.  If persons, then persons are aggregated to households using the `COUNT` operator
+  - geography is the geographic level of the control, as specified in `geographies`
+  - seed_table is the seed table the control applies to and it can be `households` or `persons`.  If persons, then persons are aggregated to households using the count operator
   - importance is the importance weight for the control
   - control_field is the field in the control data input files that this control applies to
   - expression is a valid Python/Pandas expression that identifies seed households or persons that this control applies to

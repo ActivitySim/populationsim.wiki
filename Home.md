@@ -49,7 +49,7 @@ The model steps at this point are:
 ## Folder / File Setup
   - run_populationsim.py - runs PopulationSim, which runs the steps described above
   - configs folder - configuration settings
-    - settings.yaml - settings such as input table names, table key fields, expression files, etc.  The `geographies` setting specifies the geographies in order from largest to smallest - meta, seed, first lower, second lower, etc.  For example, `[REGION, PUMA, TRACT, TAZ]` means REGION is the meta geography, PUMA is the seed geography, TRACT is the first lower geography, and TAZ is the second lower geography.  Here is an [example settings file](#settings-file).
+    - settings.yaml - settings such as input table names, table key fields, expression files, etc.  The `geographies` setting specifies the system geographies in order from largest to smallest - meta, seed, first lower, second lower, etc.  For example, `[REGION, PUMA, TRACT, TAZ]` means REGION is the meta geography, PUMA is the seed geography, TRACT is the first lower geography, and TAZ is the second lower geography.  Any number of lower geographies is allowed.  Here is an [example settings file](#settings-file).
     - controls.csv - control variables input file which specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  Here is an [example control file](#controls-file).
   - data folder - scenario input files
     - seed households records table

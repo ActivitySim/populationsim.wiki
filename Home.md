@@ -26,7 +26,7 @@ PopulationSim is implemented in the [ActivitySim](https://github.com/UDST/activi
     - [pandas.Series](http://pandas.pydata.org/pandas-docs/stable/generated/pandas.Series.html) - a vector of data, a column in a DataFrame table or a 1D array
     - [numpy.array](https://docs.scipy.org/doc/numpy/reference/generated/numpy.array.html) - an N-dimensional array of items of the same type, such as a matrix
   - Model Orchestrator
-    - [ORCA](https://github.com/UDST/orca) is used for running the overall model system and for defining dynamic data tables, columns, and injectables (functions). ActivitySim wraps ORCA functionality into a data pipeline, which makes it easier to modify the data processing steps if desired.
+    - [ORCA](https://github.com/UDST/orca) is used for running the overall model system and for defining dynamic data tables, columns, and injectables (functions). ActivitySim wraps ORCA functionality into a Data Pipeline tool.
   - Expressions
     - Model expressions are in CSV files and contain Python expressions, mainly pandas/numpy expression that operate on the input data tables. This helps to avoid modifying Python code when making changes to the model calculations. 
   - [Code Documentation](https://udst.github.io/activitysim/development.html)

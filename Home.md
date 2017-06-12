@@ -202,7 +202,7 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
   - Synthetic population
     - Expanded household and person files in CSV format, as specified in the settings file
   - System & data management
-    - pipeline.h5 - HDF5 data pipeline, with the state of each table after each model step
+    - pipeline.h5 - HDF5 data pipeline, with a copy of each table after each model step in pandas format
     - checkpoints.csv - List of data tables in the data pipeline
     - asim.log - log file
   - Copies of input files
@@ -210,8 +210,7 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
   - Household data by model step
     - hh_weights_summary.csv - household weights by model step
     - incidence_table.csv - household control data incidence table
+  - Household weights - individual households by geography zone, balanced and intergerized weights
+    - TAZ_weights.csv, TAZ_weights_sparse.csv, TRACT_weights.csv, TRACT_weights_sparse.csv
   - Aggregate level results summaries - final totals versus control totals
     - REGION_summary.csv, TAZ_PUMA_summary.csv, TAZ_summary.csv, TRACT_PUMA_summary.csv, TRACT_summary.csv
-  - Aggregate level weights summaries - household by geography balanced and intergerized weights
-    - TAZ_weights.csv, TAZ_weights_sparse.csv, TRACT_weights.csv, TRACT_weights_sparse.csv
-  

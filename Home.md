@@ -4,10 +4,11 @@ Oregon DOT currently uses multiple tools for population synthesis, including the
 
 ### Table of Contents
   - [Overview](#overview)
+  - [Dependencies](#dependencies)
+  - [Set Up and Run](#set-up-and-run)
   - [Model Steps](#model-steps)
   - [Folder & File Setup](#folder--file-setup)
   - [Inputs Pre Processor](#inputs-pre-processor)
-  - [Set Up and Run](#set-up-and-run)
   - [Outputs](#outputs)
 
 ## Overview
@@ -39,6 +40,41 @@ PopulationSim is implemented in the [ActivitySim](https://github.com/UDST/activi
 
 PopulationSim also requires an optimization library for integerizing results.  Currently the software makes use of the open source and easy to install [ortools](https://github.com/google/or-tools) and [cvxpy](https://github.com/cvxgrp/cvxpy) packages.  The ortools package is used by PopSyn3 and has a more compiled, object-oriented design interface.  The cvxpy package is a more modern package and has a vectorized design interface, which better aligns with the framework design.  Both are currently supported by the prototype, but cvxpy is preferred for its vectorized interface.
 
+## Dependencies
+  1. Install [Anaconda Python 2.7](https://www.continuum.io/downloads)
+  2. Create and activate an Anaconda environment (basically a Python install just for this project)
+    - Run ```conda create -n popsimtest python=2.7```
+    - Run ```activate popsimtest``` to make this Python environment active.  You can re-use the environment on a later date by re-activating it.  
+  3. Get and install other required libraries, which can be found on the [Python Package Index](https://pypi.python.org/pypi).  Run the following command on the activated conda Python environment: `pip install <packagename>` for each package.
+    - [orca](https://synthicity.github.io/orca) - the application orchestration tool (i.e. the module runner)
+    - [toolz](http://toolz.readthedocs.org/en/latest)
+    - [zbox](https://github.com/jiffyclub/zbox)
+    - [openmatrix](https://pypi.python.org/pypi/OpenMatrix/0.2.3) - OMX support
+    - [activitysim](https://pypi.python.org/pypi/activitysim/0.3.dev1) - ActivitySim framework
+    - [ortools](https://github.com/google/or-tools) - Google operations research tools solver
+
+## Set Up and Run
+  - Setup / Installation
+     - Clone the repository to your computer
+     - Cd to the repository folder
+     - Run `python setup.py develop` to install the package 
+  - Run the existing CALM data example (which is the prototype example)
+    - Cd to the `example_calm` folder
+    - Run `python run_populationsim.py`
+    - Takes approximately 12 minutes to run
+      - using the ortools solver
+      - low_balancing takes 11 minutes
+  - Run the tested simple example (which is currently not working)
+    - Cd to the `example_test` folder
+    - Run `python run_populationsim.py`
+  - Run the new/revised CALM data example (which is currently not working)
+    - Cd to the `example_new_calm` folder
+    - Run `python convert_rsg_data.py`
+    - Run `python run_populationsim.py`
+  - Tracing results (not yet implemented)
+    - Add `trace_geography` to the settings file and specify one zone at each desired level to output trace results
+    - Run the program as usual
+   
 ## Model Steps
 The model steps at this point are:
 
@@ -196,28 +232,6 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
 | -------------- | ------- | -----------           |
 | HH is a family | FAMTAG  | pd.notnull( NPF ) * 1 |
 
-## Set Up and Run
-  - Setup / Installation
-     - Clone the repository to your computer
-     - Cd to the repository folder
-     - Run `python setup.py develop` to install the package 
-  - Run the existing CALM data example (which is the prototype example)
-    - Cd to the `example_calm` folder
-    - Run `python run_populationsim.py`
-    - Takes approximately 12 minutes to run
-      - using the ortools solver
-      - low_balancing takes 11 minutes
-  - Run the tested simple example (which is currently not working)
-    - Cd to the `example_test` folder
-    - Run `python run_populationsim.py`
-  - Run the new/revised CALM data example (which is currently not working)
-    - Cd to the `example_new_calm` folder
-    - Run `python convert_rsg_data.py`
-    - Run `python run_populationsim.py`
-  - Tracing results (not yet implemented)
-    - Add `trace_geography` to the settings file and specify one zone at each desired level to output trace results
-    - Run the program as usual
-   
 ## Outputs
   - Synthetic population
     - Expanded household and person files in CSV format, as specified in the settings file

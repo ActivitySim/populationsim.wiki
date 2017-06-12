@@ -212,10 +212,10 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
     - Cd to the `example_new_calm` folder
     - Run `python convert_rsg_data.py`
     - Run `python run_populationsim.py`
-  - Tracing results
+  - Tracing results (not yet implemented)
     - Add `trace_geography` to the settings file and specify one zone at each desired level to output trace results
     - Run the program as usual
-
+   
 ## Outputs
   - Synthetic population
     - Expanded household and person files in CSV format, as specified in the settings file

@@ -49,8 +49,8 @@ The model steps at this point are:
 ## Folder / File Setup
   - run_populationsim.py - runs PopulationSim, which runs the steps described above
   - configs folder - configuration settings
-    - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An example settings file is below.
-    - controls.csv - control variables input file which specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.
+    - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An [example file](#settings-file) settings file is below.
+    - controls.csv - control variables input file which specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An [example file](#controls-file) is below.
   - data folder - scenario input files
     - seed households records table
     - seed persons records table
@@ -108,7 +108,7 @@ expanded_persons :
 ```
 
 ### Controls File
-The control variables input file (controls.csv) specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
+The control variables input file specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
 
 | target                          | geography | seed_table | importance | control_field | expression                                                          |
 |---------------------------------|-----------|------------|------------|---------------|---------------------------------------------------------------------|

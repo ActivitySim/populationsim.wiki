@@ -42,17 +42,35 @@ PopulationSim also requires an optimization library for integerizing results.  C
 ## Model Steps
 The model steps at this point are:
 
-  - `orca.run(['input_pre_processor'])` - read input tables, processes with pandas expressions, and creates tables in the datastore.  More information on the input_pre_processor is [here](#inputs-pre-processor).
-  - `orca.run(['setup_data_structures'])` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
-  - `orca.run(['initial_seed_balancing'])` - seed balancing
-  - `orca.run(['meta_control_balancing'])` - meta level control balancing
-  - `orca.run(['final_seed_balancing'])` - final balancing for each seed zone with aggregated low and mid-level controls and distributed meta-level controls
-  - `orca.run(['integerize_final_seed_weights'])` - for each seed zone integerize the household weights
-  - `orca.run(['sub_balancing'])` - iteratively loop through seed zones, balance all mid level zones within the seed zone, and integerize the resulting household weights
-  - `orca.run(['low_balancing'])` - iteratively loop through mid level zones, balance all low level zones within the mid level zone, and integerize the resulting household weights
-  - `orca.run(['expand_population'])` - expand household and person records with final weights to one household and one person record per weight with unique IDs
-  - `orca.run(['summarize'])` - write summary files - balancer and integerizer results by geography, etc.
-  - `orca.run(['write_results'])` - write the expanded household and person files to CSV files
+```
+_MODELS = [
+    'input_pre_processor',
+    'setup_data_structures',
+    'initial_seed_balancing',
+    'meta_control_factoring',
+    'final_seed_balancing',
+    'integerize_final_seed_weights',
+    'sub_balancing',
+    'low_balancing',
+    'expand_population',
+    'summarize'
+    'write_results'
+]
+```
+
+Where: 
+
+  - `input_pre_processor` - read input tables, processes with pandas expressions, and creates tables in the datastore.  More information on the input_pre_processor is [here](#inputs-pre-processor).
+  - `setup_data_structures` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables
+  - `initial_seed_balancing` - seed balancing
+  - `meta_control_balancing` - meta level control balancing
+  - `final_seed_balancing` - final balancing for each seed zone with aggregated low and mid-level controls and distributed meta-level controls
+  - `integerize_final_seed_weights` - for each seed zone integerize the household weights
+  - `sub_balancing` - iteratively loop through seed zones, balance all mid level zones within the seed zone, and integerize the resulting household weights
+  - `low_balancing` - iteratively loop through mid level zones, balance all low level zones within the mid level zone, and integerize the resulting household weights
+  - `expand_population` - expand household and person records with final weights to one household and one person record per weight with unique IDs
+  - `summarize` - write summary files - balancer and integerizer results by geography, etc.
+  - `write_results` - write the expanded household and person files to CSV files
 
 ## Folder & File Setup
   - run_populationsim.py - runs PopulationSim, which runs the steps described above

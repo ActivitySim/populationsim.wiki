@@ -50,7 +50,9 @@ The model steps at this point are:
   - run_populationsim.py - runs PopulationSim, which runs the steps described above
   - configs folder - configuration settings
     - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An example settings file is below.
-    - controls.csv - control variables input file which specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
+    - controls.csv - control variables input file which specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.
+  - Data folder - input CSV files - control data, seed data, and geographic crosswalk
+  - Output folder - output files - final CSVs, data pipeline file, summary/trace results
 
 ### Settings File
 ```
@@ -106,23 +108,28 @@ expanded_persons :
     - persons.csv - expanded persons
     - psim.hdf5 - HDF5 datastore
 
-### Control Variables
+### Controls File
 The control variables input file (controls.csv) specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  
 
-| Description | Total HH Control | Geography | Seed Table | Importance | Control Field | Expression |
-| ---------- | -------           | --------------| ----------    |  --------- | ------------- | ---------- |
-| Num HHs  | True          |  low          | households | 10000 | HHBASE  | (WGTP > 0) & (WGTP < np.inf) |
-| Num HHs by persons per HH | False |   low          | households | 5000 | HHSIZE1 | NP == 1 |
-| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE2 | NP == 2 |
-| Num HHs by persons per HH | False |  low          | households | 5000 | HHSIZE3 | NP == 3 |
-| Num students by housing type | False |  low          | persons | 10000 | OSUFAM | OSUTAG == 1 |
-| Num HH by household type | False |  mid | households | 100 | SF| HTYPE == 1 |
-| Num persons by occupation category | False |  meta | households | 100 | OCCP1 | OCCP == 1 |
+| target                          | geography | seed_table | importance | control_field | expression                                                          |
+|---------------------------------|-----------|------------|------------|---------------|---------------------------------------------------------------------|
+| num_hh                          | TAZ       | households | 1000000000 | HHBASE        | (households.WGTP > 0) & (households.WGTP < np.inf)                  |
+| hh_size_4_plus                  | TAZ       | households | 5000       | HHSIZE4       | households.NP >= 4                                                  |
+| hh_age_15_24                    | TAZ       | households | 500        | HHAGE1        | (households.AGEHOH > 15) & (households.AGEHOH <= 24)                |
+| hh_inc_15                       | TAZ       | households | 500        | HHINC1        | (households.HHINCADJ > -999999999) & (households.HHINCADJ <= 21297) |
+| students_by_family_housing_type | TAZ       | persons    | 500        | OSUFAM        | persons.OSUTAG == 1                                                 |
+| hh_wrks_3_plus                  | TRACT     | households | 1000       | HHWORK3       | households.NWESR >= 3                                               |
+| hh_by_type_sf                   | TRACT     | households | 1000       | SF            | households.HTYPE == 1                                               |
+| persons_occ_8                   | REGION    | persons    | 1000       | OCCP8         | persons.OCCP == 8                                                   |
 
 Where:
 
-  - Geography can be `meta` or a lower_level_geography (such as `mid`, and `low`)
-  - Seed Table can be `households` or `persons` and if `persons`, then it aggregates to household using the `COUNT`
+  - target is the name of the control used by PopulationSim
+  - geography can be `meta` or a lower_level_geography (such as `mid`, and `low`)
+  - seed_table can be `households` or `persons` and if `persons`, then it aggregates to household using the `COUNT`
+  - importance -
+  - control_field - 
+  - expression - 
 
 ## Setting Up and Running PopulationSim
   - Setup / Installation

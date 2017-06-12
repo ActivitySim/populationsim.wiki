@@ -124,8 +124,8 @@ The control variables input file specifies the controls used for expanding the p
 Where:
 
   - target is the name of the control in PopulationSim
-  - geography is the geographic level of the control and it can be `meta` or a lower_level_geography (such as `mid` and `low`)
-  - seed_table is the seed table the control applies to and it can be `households` or `persons` and if persons, then it is aggregated to households using the `COUNT` operator
+  - geography is the geographic level of the control and it can be `meta` or a `lower_level_geography` (such as `mid` and `low`)
+  - seed_table is the seed table the control applies to and it can be `households` or `persons`.  If persons, then persons are aggregated to households using the `COUNT` operator
   - importance is the importance weight for the control
   - control_field is the field in the control data input files that this control applies to
   - expression is a valid Python/Pandas expression that identifies seed households or persons that this control applies to

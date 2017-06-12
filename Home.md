@@ -31,8 +31,8 @@ PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/a
 
 PopulationSim also requires an optimization library for integerizing results.  Currently the software makes use of the open source and easy to install [ortools](https://github.com/google/or-tools) and [cvxpy](https://github.com/cvxgrp/cvxpy) packages.  The ortools package is used by PopSyn3 and has a more compiled, object-oriented design interface.  The cvxpy package is a more modern package and has a vectorized design interface, which better aligns with the framework design.  Both are currently supported by the prototype, but cvxpy is preferred for its vectorized interface.
 
-## Model Steps (i.e. processors)
-The model steps are likely to be:
+## Model Steps
+The model steps at this point are:
 
   - `orca.run(['input_pre_processor'])` - read input tables, processes with pandas expressions, and creates tables in the datastore.
   - `orca.run(['setup_data_structures'])` - setup geographic correspondence, seeds, control sets, weights, expansion factors, and incidence tables

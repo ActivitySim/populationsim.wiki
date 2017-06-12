@@ -51,8 +51,18 @@ The model steps at this point are:
   - configs folder - configuration settings
     - settings.yaml - settings such as input table names, table key fields, expression files, etc.  An example settings file is below.
     - controls.csv - control variables input file which specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.
-  - Data folder - input CSV files - control data, seed data, and geographic crosswalk
-  - Output folder - output files - final CSVs, data pipeline file, summary/trace results
+  - data folder - scenario input files
+    - seed households records table
+    - seed persons records table
+    - meta zones data table (i.e. controls and other data)
+    - mid level zones data table (i.e. controls and other data)
+    - low level zones data table (i.e. controls and other data)
+    - geographic crosswalk
+  - outputs folder - key outputs
+    - households.csv - expanded households
+    - persons.csv - expanded persons
+    - pipeline.hdf5 - HDF5 data pipeline / data store
+    - Summary / trace files
 
 ### Settings File
 ```
@@ -96,17 +106,6 @@ expanded_persons :
   filename : persons.csv
   output_fields : sporder, agep, relp, employed
 ```
-  - data folder - scenario inputs
-    - seed households records table
-    - seed persons records table
-    - meta zones data table (i.e. controls and other data)
-    - mid level zones data table (i.e. controls and other data)
-    - low level zones data table (i.e. controls and other data)
-    - geographic crosswalk
-  - outputs folder - key outputs
-    - households.csv - expanded households
-    - persons.csv - expanded persons
-    - psim.hdf5 - HDF5 datastore
 
 ### Controls File
 The control variables input file (controls.csv) specifies the controls used for expanding the population.  Like ActivitySim, Python expressions are used for specifying control constraints.  An example file is below.  

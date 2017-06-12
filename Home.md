@@ -131,13 +131,13 @@ Where:
      - Clone the repo
      - Cd to the repo folder
      - Run `python setup.py develop`
-  - Tested Simple Example (currently broken)
-    - Cd to the `example_test` folder
-    - Run `python run_populationsim.py`
   - Existing CALM Data Example (prototype example)
     - Cd to the `example_calm` folder
     - Run `python run_populationsim.py`
-  - New/Revised CALM Data Example (currently broken)
+  - Tested Simple Example (not currently working)
+    - Cd to the `example_test` folder
+    - Run `python run_populationsim.py`
+  - New/Revised CALM Data Example (not currently working)
     - Cd to the `example_new_calm` folder
-    - Run `python convert_calm_data.py`
+    - Run `python convert_rsg_data.py`
     - Run `python run_populationsim.py`

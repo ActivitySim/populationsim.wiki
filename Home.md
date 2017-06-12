@@ -2,6 +2,14 @@
 
 Oregon DOT currently uses multiple tools for population synthesis, including the MAG PopSyn III, the [Oregon Statewide Model](https://github.com/tlumip/tlumip) (SWIM) Synthetic Population Generator (SPG) I and II, and a population synthesizer implemented as part of [VisionEval](https://github.com/gregorbj/VisionEval). Each tool is somewhat different and has advantages and disadvantages that are documented elsewhere.  The purpose of this project is to replace the current tools with one open source population synthesizer that is integrated within SWIM and meets ODOT's needs for generating synthetic populations at the urban and regional level.
 
+Table of Contents
+  - [Overview](#overview)
+  - [Model Steps](#model-steps)
+  - [Folder & File Setup](#folder--file-setup)
+  - [Set Up and Run](#set-up-and-run)
+  - [Inputs Pre Processor](#inputs-pre-processor)
+  - [Outputs](#outputs)
+
 ## Overview
 PopulationSim will be implemented in the [ActivitySim](https://github.com/UDST/activitysim) framework.  As summarized [here](https://udst.github.io/activitysim/#software-design), being implemented in the ActivitySim framework means:
 
@@ -46,7 +54,7 @@ The model steps at this point are:
   - `orca.run(['summarize'])` - write summary files - balancer and integerizer results by geography, etc.
   - `orca.run(['write_results'])` - write the expanded household and person files to CSV files
 
-## Folder / File Setup
+## Folder & File Setup
   - run_populationsim.py - runs PopulationSim, which runs the steps described above
   - configs folder - configuration settings
     - settings.yaml - settings such as input table names, table key fields, expression files, etc.  The `geographies` setting specifies the system geographies in order from largest to smallest - meta, seed, first lower, second lower, etc.  For example, `[REGION, PUMA, TRACT, TAZ]` means REGION is the meta geography, PUMA is the seed geography, TRACT is the first lower geography, and TAZ is the second lower geography.  Any number of lower geographies is allowed.  Here is an [example settings file](#settings-file).
@@ -163,7 +171,7 @@ Where:
   - control_field is the field in the control data input files that this control applies to
   - expression is a valid Python/Pandas expression that identifies seed households or persons that this control applies to
 
-## Setting Up and Running PopulationSim
+## Set Up and Run
   - Setup / Installation
      - Clone the repository to your computer
      - Cd to the repository folder
@@ -189,3 +197,6 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
 |  Description   |  Target |  Expression           |
 | -------------- | ------- | -----------           |
 | HH is a family | FAMTAG  | pd.notnull( NPF ) * 1 |
+
+## Outputs
+the 

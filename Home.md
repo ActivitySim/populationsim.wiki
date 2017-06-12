@@ -46,9 +46,9 @@ PopulationSim also requires an optimization library for integerizing results.  C
     - Run ```conda create -n popsimtest python=2.7```
     - Run ```activate popsimtest``` to make this Python environment active.  You can re-use the environment on a later date by re-activating it.  
   3. Get and install other required libraries, which can be found on the [Python Package Index](https://pypi.python.org/pypi).  Run the following command on the activated conda Python environment: `pip install <packagename>` for each package.
-    - [orca](https://synthicity.github.io/orca) - the application orchestration tool (i.e. the module runner)
     - [toolz](http://toolz.readthedocs.org/en/latest)
     - [zbox](https://github.com/jiffyclub/zbox)
+    - [orca](https://synthicity.github.io/orca) - the application orchestration tool (i.e. the module runner)
     - [openmatrix](https://pypi.python.org/pypi/OpenMatrix/0.2.3) - OMX support
     - [activitysim](https://pypi.python.org/pypi/activitysim/0.3.dev1) - ActivitySim framework
     - [ortools](https://github.com/google/or-tools) - Google operations research tools solver

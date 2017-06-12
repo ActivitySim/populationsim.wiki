@@ -228,7 +228,7 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
   - Household data by model step
     - hh_weights_summary.csv - household weights by model step
     - incidence_table.csv - household control data incidence table
-  - Household weights - individual households by geography zone, balanced and intergerized weights
+  - Balanced and intergerized weights for individual households by zone
     - TAZ_weights.csv, TAZ_weights_sparse.csv, TRACT_weights.csv, TRACT_weights_sparse.csv
-  - Aggregate level results summaries - final totals versus control totals
+  - Aggregate final household totals versus control totals
     - REGION_summary.csv, TAZ_PUMA_summary.csv, TAZ_summary.csv, TRACT_PUMA_summary.csv, TRACT_summary.csv

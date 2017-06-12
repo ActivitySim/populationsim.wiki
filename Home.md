@@ -204,8 +204,9 @@ The inputs pre-processor reads each input table, runs pandas expressions (*_expr
   - Run the existing CALM data example (which is the prototype example)
     - Cd to the `example_calm` folder
     - Run `python run_populationsim.py`
-    - Takes approximately 12 minutes to run (using the ortools solver)
-    - low_balancing takes 11 minutes
+    - Takes approximately 12 minutes to run
+      - using the ortools solver
+      - low_balancing takes 11 minutes
   - Run the tested simple example (which is currently not working)
     - Cd to the `example_test` folder
     - Run `python run_populationsim.py`

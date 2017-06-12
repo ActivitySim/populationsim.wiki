@@ -57,6 +57,7 @@ PopulationSim also requires an optimization library for integerizing results.  C
   - Setup / Installation
      - Clone the repository to your computer
      - Cd to the repository folder
+     - Run `activate popsimtest`
      - Run `python setup.py develop` to install the package 
   - Run the existing CALM data example (which is the prototype example)
     - Cd to the `example_calm` folder

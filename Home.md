@@ -41,6 +41,13 @@ PopulationSim is implemented in the [ActivitySim](https://github.com/UDST/activi
 PopulationSim also requires an optimization library for integerizing results.  Currently the software makes use of the open source and easy to install [ortools](https://github.com/google/or-tools) and [cvxpy](https://github.com/cvxgrp/cvxpy) packages.  The ortools package is used by PopSyn3 and has a more compiled, object-oriented design interface.  The cvxpy package is a more modern package and has a vectorized design interface, which better aligns with the framework design.  Both are currently supported by the prototype, but cvxpy is preferred for its vectorized interface.
 
 ## Dependencies
+  1. If you access the internet from behind a firewall, then you will need to configure your proxy server. To do so, create a .condarc file in your Anaconda installation folder (such as C:\ProgramData\Anaconda2), such as:
+```
+proxy_servers:
+  http: http://proxynew.odot.state.or.us:8080
+  https: https://proxynew.odot.state.or.us:8080
+ssl_verify: false
+```
   1. Install [Anaconda Python 2.7](https://www.continuum.io/downloads)
   2. Create and activate an Anaconda environment (basically a Python install just for this project)
     - Run ```conda create -n popsimtest python=2.7```

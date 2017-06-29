@@ -52,6 +52,13 @@ PopulationSim also requires an optimization library for integerizing results.  C
     - [openmatrix](https://pypi.python.org/pypi/OpenMatrix/0.2.3) - OMX support
     - [activitysim](https://pypi.python.org/pypi/activitysim/0.3.dev1) - ActivitySim framework
     - [ortools](https://github.com/google/or-tools) - Google operations research tools solver
+  4. If you access the internet from behind a firewall, then you will need to configure your proxy server. To do so, create a .condarc file in your Anaconda installation folder, such as:
+```
+proxy_servers:
+  http: http://proxynew.odot.state.or.us:8080
+  https: https://proxynew.odot.state.or.us:8080
+ssl_verify: false
+```
 
 ## Set Up and Run
   - Setup / Installation

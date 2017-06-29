@@ -41,22 +41,22 @@ PopulationSim is implemented in the [ActivitySim](https://github.com/UDST/activi
 PopulationSim also requires an optimization library for integerizing results.  Currently the software makes use of the open source and easy to install [ortools](https://github.com/google/or-tools) and [cvxpy](https://github.com/cvxgrp/cvxpy) packages.  The ortools package is used by PopSyn3 and has a more compiled, object-oriented design interface.  The cvxpy package is a more modern package and has a vectorized design interface, which better aligns with the framework design.  Both are currently supported by the prototype, but cvxpy is preferred for its vectorized interface.
 
 ## Dependencies
-  1. If you access the internet from behind a firewall, then you will need to configure your proxy server. To do so, create a .condarc file in your Anaconda installation folder (such as C:\ProgramData\Anaconda2), such as:
+  1. If you access the internet from behind a firewall, then you will need to configure your proxy server. To do so, create a .condarc file in your Anaconda installation folder (i.e. C:\ProgramData\Anaconda2), such as:
 ```
 proxy_servers:
   http: http://proxynew.odot.state.or.us:8080
   https: https://proxynew.odot.state.or.us:8080
 ssl_verify: false
 ```
-  1. Install [Anaconda Python 2.7](https://www.continuum.io/downloads)
-  2. Create and activate an Anaconda environment (basically a Python install just for this project)
+  2. Install [Anaconda Python 2.7](https://www.continuum.io/downloads)
+  3. Create and activate an Anaconda environment (basically a Python install just for this project)
     - Run ```conda create -n popsimtest python=2.7```
     - Run ```activate popsimtest``` to make this Python environment active.  You can re-use the environment on a later date by re-activating it.  
-  3.  If you access the internet from behind a firewall, then you will need to configure your proxy server when downloading packages. For example:
+  4.  If you access the internet from behind a firewall, then you will need to configure your proxy server when downloading packages. For example:
 ```
 pip install --trusted-host pypi.python.org --proxy=proxynew.odot.state.or.us:8080  activitysim
 ``` 
- 4. Get and install other required libraries, which can be found on the [Python Package Index](https://pypi.python.org/pypi).  Run the following command on the activated conda Python environment: `pip install <packagename>` for each package.
+ 5. Get and install other required libraries, which can be found on the [Python Package Index](https://pypi.python.org/pypi).  Run the following command on the activated conda Python environment: `pip install <packagename>` for each package.
     - [toolz](http://toolz.readthedocs.org/en/latest)
     - [zbox](https://github.com/jiffyclub/zbox)
     - [orca](https://synthicity.github.io/orca) - the application orchestration tool (i.e. the module runner)

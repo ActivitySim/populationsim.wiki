@@ -63,7 +63,6 @@ pip install --trusted-host pypi.python.org --proxy=proxynew.odot.state.or.us:808
     - [openmatrix](https://pypi.python.org/pypi/OpenMatrix/0.2.3) - OMX support
     - [activitysim](https://pypi.python.org/pypi/activitysim/0.3.dev1) - ActivitySim framework
     - [ortools](https://github.com/google/or-tools) - Google operations research tools solver
-    - [cvxpy](http://www.cvxpy.org/en/latest/) - convex optimization problems Python library
 
 ## Set Up and Run
   - Setup / Installation
